@@ -1,0 +1,10 @@
+SELECT 
+Id,Order_Id__c,Order_Number__c,Employee_Id_Final__c,Employee_Name__c, Order_Term_Final__c, AOV_Amount_Final__c,AOV_Monthly_Amount_Final__c, Order_Item_Id__c,Order_Sub_Type__c, ICM_Sync_Status__c,AOV_Item__r.Conversion_Stage__c, Compensation_Category__c,Product_Bookings_Treatment__c,Territory_Id__c,AOV_Item__r.Territory_Name__c,CurrencyIsoCode,Account_Id__c,Quote_Id__c,Contract_Number__c, AOV_Type__c, Case_Reason__c,Ramp__c, Commission_Period__c, Incentive_Date__c, Comment__c, Case_Number__c
+FROM AOV_Contribution__c
+WHERE Commission_Period__c = LAST_MONTH
+AND Order_Term_Final__c > 12
+AND Order_Sub_Type__c !='Ramp'
+AND Ramp__c =false
+AND AOV_Type__c !='AOV Growth'
+AND ICM_Sync_Status__c !='Deleted'
+AND Order_Sub_Type__c NOT IN ('Order Management Correction')

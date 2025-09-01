@@ -1,0 +1,7 @@
+select Id, Order__c, 
+Order_Product__c,
+Order__r.Order_Sub_Type__c, DealRelationship__r.sfbase__IncrementalAcvPercent__c, Order__r.AePct,Order__r.sfbase__IncrementalACVPct__c
+ from CEO__c
+ where Order__c IN ({})
+ and CEO_Status__c !='Deleted'
+
